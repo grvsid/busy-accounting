@@ -18,7 +18,6 @@ app.get('/', (req, res) => {
 
 // Auth routes
 app.use('/api/auth', require('./routes/auth'));
-app.use('/api/users', require('./routes/users'));
 app.use('/api/companies', require('./routes/companies'));
 app.use('/api/ledger', require('./routes/ledger'));
 app.use('/api/invoices', require('./routes/invoices'));

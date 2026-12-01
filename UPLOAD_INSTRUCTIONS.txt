@@ -1,0 +1,49 @@
+BUSY ACCOUNTING - GITHUB UPLOAD INSTRUCTIONS
+
+================================================================
+
+STEP 1: Create GitHub Repository
+1. Go to https://github.com/new
+2. Repository name: busy-accounting
+3. Description: Accounting app like Busy for MSME GST
+4. Visibility: Public (free) or Private
+5. DO NOT check: "Add a README", ".gitignore", or ".license"
+6. Click "Create repository"
+
+STEP 2: Add Remote Origin
+Open your terminal and run:
+  git remote add origin git@github.com:YOUR_USERNAME/busy-accounting.git
+
+Replace YOUR_USERNAME with your actual GitHub username.
+
+STEP 3: Push to GitHub
+Run this command:
+  git push -u origin main
+
+STEP 4: Authenticate
+- If prompted for password: Use your GitHub personal access token (PAT)
+- If using SSH: Make sure your SSH key is added to GitHub (Settings → SSH Keys)
+
+STEP 5: Verify
+Refresh your GitHub page. You should see:
+- backend/ folder with Express API code
+- frontend/ folder with React app
+- 3 commits in history
+- All source files
+
+================================================================
+
+NEED HELP?
+
+SSH KEY NOT SETUP?
+  ssh-keygen -t ed25519 -C "your_email@example.com"
+  # Then: GitHub → Settings → SSH → New SSH key
+  # Copy the public key and paste it
+
+HTTPS AUTHENTICATION FAILED?
+  1. Go to GitHub → Settings → Developer settings → Personal access tokens
+  2. Generate new token (select "repo" scope)
+  3. Use this token as your password when prompted
+
+After successful push, your app will be at:
+  https://github.com/YOUR_USERNAME/busy-accounting

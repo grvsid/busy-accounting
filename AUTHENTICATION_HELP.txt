@@ -1,0 +1,92 @@
+GITHUB AUTHENTICATION HELP
+=========================
+
+PROBLEM: Push failed with "could not read Username for 'https://github.com'"
+
+SOLUTIONS:
+
+================================================================
+
+OPTION 1: Personal Access Token (Quickest)
+
+Step 1: Generate Token
+1. Go to: https://github.com/settings/tokens
+2. Click "Generate new token (classic)"
+3. Enter a note: "busy-accounting push access"
+4. Select scopes: check "repo"
+5. Click "Generate token"
+6. COPY the token - it won't be shown again!
+
+Step 2: Use as Password
+When Git prompts:
+- Username: grvsid
+- Password: PASTE YOUR_TOKEN_HERE
+
+================================================================
+
+OPTION 2: SSH Key (No password every time)
+
+Step 1: Check for existing key
+```bash
+ls -la ~/.ssh/id_rsa.pub
+ls -la ~/.ssh/id_ed25519.pub
+```
+
+If you see a .pub file, you have a key! Skip to step 3.
+
+Step 2: Generate new key
+```bash
+ssh-keygen -t ed25519 -C "your_email@example.com"
+# Press Enter for all prompts
+```
+
+Step 3: Add to SSH agent
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+```
+
+Step 4: Add to GitHub
+1. Go to: GitHub → Settings → SSH and GPG keys → New SSH key
+2. Title: "Busy Accounting Mac"
+3. Key type: Authentication Key
+4. Paste the content of your .pub file
+5. Save
+
+Step 5: Change remote to SSH
+```bash
+git remote remove origin
+git remote add origin git@github.com:grvsid/busy-accounting.git
+git push -u origin main
+# No password prompt needed!
+```
+
+================================================================
+
+OPTION 3: Credential Helper
+
+```bash
+# Store token permanently
+git config --global credential.helper cache
+# Timeout in seconds (default 15 min, set to 1 hour)
+git config --global credential.helper 'cache --timeout=3600'
+
+# Or store in keychain (macOS)
+git config --global credential.helper osxkeychain
+
+# Then push
+git push -u origin main
+# Enter your grvsid username and PAT when prompted
+# It will be cached!
+```
+
+================================================================
+
+NEXT STEPS:
+
+1. Choose Option 1 or Option 2
+2. Follow the steps
+3. Run: git push -u origin main
+4. Verify at: https://github.com/grvsid/busy-accounting
+
+Need help with any specific step?

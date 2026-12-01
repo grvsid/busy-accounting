@@ -1,0 +1,75 @@
+BUSY ACCOUNTING - SSH HOST KEY FIX
+
+================================================================
+PROBLEM:
+Host key verification failed when pushing to GitHub
+
+This happens on first SSH connection to GitHub.
+
+================================================================
+SOLUTION 1: Add GitHub to Known Hosts (Recommended)
+
+Run this command in your terminal:
+  ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
+
+Or try:
+  ssh-keyscan github.com >> ~/.ssh/known_hosts
+
+Then push again:
+  git push -u origin main
+
+================================================================
+SOLUTION 2: Accept Interactively
+
+When running git push, you'll see prompt:
+  The authenticity of host 'github.com' can't be established.
+  Are you sure you want to continue connecting (yes/no)?
+
+Type:  yes
+Then press Enter
+
+================================================================
+SOLUTION 3: Verify SSH Connection
+
+After fixing, verify:
+  ssh -T git@github.com
+
+Expected output:
+  Hi grvsid! You've successfully authenticated to GitHub.
+  Git shell command enabled on your account.
+
+================================================================
+COMPLETE PUSH COMMANDS
+
+Now run these in your terminal:
+
+1. Start SSH agent
+  eval "$(ssh-agent -s)"
+
+2. Add your key
+  ssh-add ~/.ssh/id_ed25519
+
+3. Push your code
+  git push -u origin main
+
+4. When prompted about host key, type: yes [Enter]
+
+================================================================
+YOUR BUSY ACCOUNTING REPO
+
+Your repository contains:
+- backend/ folder (Express API, Sequelize models)
+- All 12 files just committed
+- Ready to push to: https://github.com/grvsid/busy-accounting
+
+================================================================
+NEXT: Frontend Files
+
+NOTE: Your frontend React files are not in this directory yet.
+To complete the application, you'll need to add the frontend folder
+with the React components we created earlier.
+
+Would you like me to help you:
+1. Add the frontend files to this git repo?
+2. Push only the backend for now?
+3. Create the full project structure?
